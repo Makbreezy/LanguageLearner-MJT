@@ -1,24 +1,35 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+// app/_layout.tsx
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+import {type ReactElement} from 'react';
+export default function RootLayout(): ReactElement {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+    <>
+      <StatusBar style="light" />
+      <Stack
+        screenOptions={{
+          headerShown: false,          // Hide default headers (we build custom ones)
+          contentStyle: { backgroundColor: '#F5F5F5' },
+        }}
+      >
+        {/* (tabs) is a group—Expo Router handles it automatically */}
+        <Stack.Screen name="(tabs)" />
+        
+        {/* Dynamic routes */}
+        <Stack.Screen 
+          name="lesson/[id]" 
+          options={{ animation: 'slide_from_right' }} 
+        />
+        <Stack.Screen 
+          name="category/[id]" 
+          options={{ animation: 'slide_from_right' }} 
+        />
+        
+        {/* 404 fallback */}
+        <Stack.Screen name="+not-found" />
       </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    </>
   );
 }
